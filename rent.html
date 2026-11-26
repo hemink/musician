@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>농지 임대 종료 후 임대인 조치 가이드 & 체크리스트</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Pretendard & Inter -->
+    <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+    <style>
+        body {
+            font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, Roboto, sans-serif;
+            background-color: #F8F7F2; /* 따뜻한 아이보리 톤 배경 */
+            color: #1F2937;
+        }
+
+        /* 커스텀 스크롤바 */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #F1EFE9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #A7B8A8;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #7A947C;
+        }
+
+        /* 인쇄 스타일시트 */
+        @media print {
+            body {
+                background-color: #FFFFFF !important;
+                color: #000000 !important;
+                font-size: 12pt;
+            }
+            .no-print {
+                display: none !important;
+            }
+            .print-only {
+                display: block !important;
+            }
+            .card-shadow {
+                box-shadow: none !important;
+                border: 1px solid #D1D5DB !important;
+            }
+            .tab-content {
+                display: block !important;
+                margin-bottom: 24px;
+                page-break-inside: avoid;
+            }
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-emerald-100 selection:text-emerald-900">
+
+    <!-- 상단 네비게이션 / 헤더 -->
+    <header class="bg-emerald-900 text-white shadow-md sticky top-0 z-30 no-print">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 py-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+            <div class="flex items-center gap-3">
+                <div class="bg-emerald-700/80 p-2 rounded-xl border border-emerald-600">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-emerald-200" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                    </svg>
+                </div>
+                <div>
+                    <h1 class="text-lg sm:text-xl font-bold tracking-tight">농지 임대 종료 후 임대인 조치 가이드</h1>
+                    <p class="text-xs text-emerald-200">1994년 이전 취득 농지 · 농지은행 매입 신청 연계 맞춤형</p>
+                </div>
+            </div>
+            <div class="flex items-center gap-2 self-end sm:self-auto">
+                <button onclick="resetChecklist()" class="px-3 py-1.5 text-xs font-medium bg-emerald-800 hover:bg-emerald-700 text-emerald-100 rounded-lg border border-emerald-700 transition">
+                    체크 초기화
+                </button>
+                <button onclick="window.print()" class="px-3.5 py-1.5 text-xs font-semibold bg-amber-400 hover:bg-amber-300 text-emerald-950 rounded-lg shadow-sm flex items-center gap-1.5 transition">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" />
+                    </svg>
+                    가이드 인쇄
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- 메인 컨테이너 -->
+    <main class="max-w-4xl mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-6">
+
+        <!-- 1. 상단 핵심 요약 카드 (대상 토지 법적 지위 및 보호 안내) -->
+        <section class="bg-white rounded-2xl p-5 sm:p-6 border border-stone-200/90 card-shadow shadow-sm">
+            <!-- 대상 토지 정보 배너 -->
+            <div class="bg-stone-50 rounded-xl p-4 border border-stone-200/80 mb-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+                <div class="flex items-start sm:items-center gap-3">
+                    <div class="bg-emerald-100 text-emerald-800 p-2 rounded-lg shrink-0 mt-0.5 sm:mt-0">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                        </svg>
+                    </div>
+                    <div>
+                        <span class="text-[11px] font-bold uppercase tracking-wider text-stone-500 block">대상 토지 정보 (총 2필지)</span>
+                        <p class="text-sm sm:text-base font-bold text-stone-900 mt-0.5">
+                            경상남도 고성군 거류면 감서리 599-8, 599-9번지 <span class="text-emerald-700 font-semibold text-xs sm:text-sm ml-1">(지목: 답)</span>
+                        </p>
+                    </div>
+                </div>
+                <span class="text-xs font-medium text-stone-500 bg-white px-2.5 py-1 rounded-md border border-stone-200 self-start sm:self-center shrink-0">
+                    관할: 고성군청 / 거류면사무소
+                </span>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-stone-100">
+                <div class="flex flex-wrap items-center gap-2">
+                    <span class="px-2.5 py-1 text-xs font-bold bg-emerald-100 text-emerald-800 rounded-full">지목: 답(농지)</span>
+                    <span class="px-2.5 py-1 text-xs font-bold bg-amber-100 text-amber-800 rounded-full">1994년 이전 취득</span>
+                    <span class="px-2.5 py-1 text-xs font-bold bg-blue-100 text-blue-800 rounded-full">농지은행 매입신청 중</span>
+                </div>
+                <span class="text-xs text-stone-400">임대인(소유자) 전용 요약</span>
+            </div>
+
+            <div class="mt-4 grid grid-cols-1 md:grid-cols-2 gap-4">
+                <!-- 법적 보호 안내 -->
+                <div class="bg-emerald-50/70 rounded-xl p-4 border border-emerald-200/70">
+                    <div class="flex items-start gap-2.5">
+                        <div class="mt-0.5 text-emerald-700 shrink-0">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
+                                <path fill-rule="evenodd" d="M2.166 4.999A11.954 11.954 0 0010 1.944 11.954 11.954 0 0017.834 5c.11.65.166 1.32.166 2.001 0 5.225-3.34 9.67-8 11.317C5.34 16.67 2 12.225 2 7c0-.682.057-1.35.166-2.001zm11.541 3.708a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" />
+                            </svg>
+                        </div>
+                        <div>
+                            <h2 class="text-sm font-bold text-emerald-950">휴경(방치)에 따른 농지처분의무 면제</h2>
+                            <p class="mt-1 text-xs sm:text-sm text-emerald-900/90 leading-relaxed">
+                                현행 농지법상 강제 처분 명령 및 이행강제금은 <strong>1996년 1월 1일 이후 취득 농지</strong>에만 적용됩니다. 1994년 이전 매입 농지이며 농지은행 매입 신청까지 완료되었으므로, 임대 종료 후 바로 농사를 짓지 않아도 <strong>행정적 처벌 불이익이 없습니다.</strong>
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 실무 주의사항 -->
+                <div class="bg-amber-50/70 rounded-xl p-4 border border-amber-200/70">
+                    <div class="flex items-start gap-2.5">
+                        <div class="mt-0.5 text-amber-600 shrink-0">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
+                                <path fill-rule="evenodd" d="M8.257 3.099c.765-1.36 2.722-1.36 3.486 0l5.58 9.92c.75 1.334-.213 2.98-1.742 2.98H4.42c-1.53 0-2.493-1.646-1.743-2.98l5.58-9.92zM11 13a1 1 0 11-2 0 1 1 0 012 0zm-1-8a1 1 0 00-1 1v3a1 1 0 002 0V6a1 1 0 00-1-1z" clip-rule="evenodd" />
+                            </svg>
+                        </div>
+                        <div>
+                            <h2 class="text-sm font-bold text-amber-950">감정평가 감액 방지 및 60일 이내 신고 필수</h2>
+                            <p class="mt-1 text-xs sm:text-sm text-amber-900/90 leading-relaxed">
+                                농지은행 현장 실사 및 감정평가 통과를 위해 잡목화·쓰레기 투기를 막는 <strong>최소한의 제초(농지 형상 유지)</strong>가 필요합니다. 또한 임대 종료일로부터 <strong>60일 이내 농지대장 변경(임차인 말소)</strong> 신고는 과태료 예방을 위해 반드시 이행해야 합니다.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 전체 진행률 바 -->
+            <div class="mt-5 pt-4 border-t border-stone-100 no-print">
+                <div class="flex items-center justify-between text-xs sm:text-sm font-semibold mb-1.5">
+                    <span class="text-stone-700">나의 임대 종료 행정 처리 진행률</span>
+                    <span id="progress-text" class="text-emerald-700 font-bold">0% 완료 (0 / 8)</span>
+                </div>
+                <div class="w-full bg-stone-200 rounded-full h-2.5 overflow-hidden">
+                    <div id="progress-bar" class="bg-emerald-600 h-2.5 rounded-full transition-all duration-500 ease-out" style="width: 0%"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 네비게이션 탭 버튼 -->
+        <nav class="flex flex-wrap gap-2 bg-stone-200/70 p-1.5 rounded-xl no-print" role="tablist">
+            <button onclick="switchTab('all')" id="tab-all" class="tab-btn flex-1 py-2.5 px-3 text-xs sm:text-sm font-bold rounded-lg bg-white text-emerald-900 shadow-sm transition">
+                전체 체크리스트 (4단계)
+            </button>
+            <button onclick="switchTab('gov24')" id="tab-gov24" class="tab-btn flex-1 py-2.5 px-3 text-xs sm:text-sm font-semibold rounded-lg text-stone-600 hover:text-stone-900 transition">
+                정부24 온라인 신고 가이드
+            </button>
+            <button onclick="switchTab('template')" id="tab-template" class="tab-btn flex-1 py-2.5 px-3 text-xs sm:text-sm font-semibold rounded-lg text-stone-600 hover:text-stone-900 transition">
+                해지 합의서 표준 서식
+            </button>
+        </nav>
+
+        <!-- [탭 1] 단계별 체크리스트 섹션 -->
+        <div id="section-checklist" class="tab-content space-y-5">
+
+            <!-- 1단계 -->
+            <article class="bg-white rounded-2xl border border-stone-200/90 overflow-hidden card-shadow shadow-sm">
+                <div class="bg-stone-50 px-5 py-3.5 border-b border-stone-200/80 flex items-center justify-between">
+                    <div class="flex items-center gap-2.5">
+                        <span class="w-7 h-7 rounded-full bg-emerald-800 text-white text-xs font-bold flex items-center justify-center">1</span>
+                        <h3 class="font-bold text-stone-800 text-base sm:text-lg">임대차 종료 증빙 확정</h3>
+                    </div>
+                    <span class="text-xs font-semibold px-2.5 py-1 bg-stone-200/80 text-stone-700 rounded-md">계약 만료 전후</span>
+                </div>
+                <div class="p-5 space-y-3.5">
+                    <label class="flex items-start gap-3 p-3 rounded-xl border border-stone-100 hover:bg-stone-50/80 cursor-pointer transition">
+                        <input type="checkbox" class="task-checkbox mt-1 w-5 h-5 rounded text-emerald-600 focus:ring-emerald-500 border-stone-300" data-id="step1-1">
+                        <div class="text-sm leading-relaxed">
+                            <span class="font-bold text-stone-800 block">묵시적 갱신 방지 통보 기록 확보</span>
+                            <span class="text-stone-600 text-xs sm:text-sm">농지법상 임대차 기간 만료 <strong>3개월 전</strong>까지 갱신 거절(종료) 의사를 통지한 문자메시지, 카카오톡 내역 또는 내용증명 발송 기록을 보관합니다.</span>
+                        </div>
+                    </label>
+
+                    <label class="flex items-start gap-3 p-3 rounded-xl border border-stone-100 hover:bg-stone-50/80 cursor-pointer transition">
+                        <input type="checkbox" class="task-checkbox mt-1 w-5 h-5 rounded text-emerald-600 focus:ring-emerald-500 border-stone-300" data-id="step1-2">
+                        <div class="text-sm leading-relaxed w-full">
+                            <div class="flex flex-wrap items-center justify-between gap-2">
+                                <span class="font-bold text-stone-800">농지임대차 계약 해지 합의서(또는 종료 확인서) 작성</span>
+                                <button type="button" onclick="switchTab('template')" class="no-print text-xs font-semibold text-emerald-700 hover:text-emerald-900 underline">
+                                    표준 서식 바로보기 →
+                                </button>
+                            </div>
+                            <span class="text-stone-600 text-xs sm:text-sm block mt-1">
+                                토지 소재지·면적, 임대인·임차인 인적사항, 계약 종료일자, <strong>농작물 수확 완료 및 원상복구 확인</strong> 문구를 기재하고 양 당사자 서명·날인을 받습니다. (관공서 제출용)
+                            </span>
+                        </div>
+                    </label>
+                </div>
+            </article>
+
+            <!-- 2단계 -->
+            <article class="bg-white rounded-2xl border border-stone-200/90 overflow-hidden card-shadow shadow-sm">
+                <div class="bg-stone-50 px-5 py-3.5 border-b border-stone-200/80 flex items-center justify-between">
+                    <div class="flex items-center gap-2.5">
+                        <span class="w-7 h-7 rounded-full bg-emerald-800 text-white text-xs font-bold flex items-center justify-center">2</span>
+                        <h3 class="font-bold text-stone-800 text-base sm:text-lg">농지대장 변경 신청 (임차인 말소)</h3>
+                    </div>
+                    <span class="text-xs font-bold px-2.5 py-1 bg-rose-100 text-rose-700 rounded-md">종료일로부터 60일 이내 필수</span>
+                </div>
+                <div class="p-5 space-y-4">
+                    <p class="text-xs sm:text-sm text-stone-600 bg-stone-50 p-3 rounded-lg border border-stone-200/60">
+                        <strong>목적:</strong> 농지대장(구 농지원부)상 기존 임차인 정보를 말소하고 소유자 관리 상태로 변경합니다. 정당한 사유 없이 60일 이내 미신고 시 <strong>과태료 부과 대상</strong>이며, 농지은행 매입 심사 진행을 위해 반드시 선행되어야 합니다.
+                    </p>
+
+                    <label class="flex items-start gap-3 p-3 rounded-xl border border-stone-100 hover:bg-stone-50/80 cursor-pointer transition">
+                        <input type="checkbox" class="task-checkbox mt-1 w-5 h-5 rounded text-emerald-600 focus:ring-emerald-500 border-stone-300" data-id="step2-1">
+                        <div class="text-sm leading-relaxed w-full">
+                            <div class="flex flex-wrap items-center justify-between gap-2">
+                                <span class="font-bold text-stone-800">농지대장 변경 신고 완료 (온라인 정부24 또는 방문)</span>
+                                <button type="button" onclick="switchTab('gov24')" class="no-print text-xs font-semibold text-blue-700 hover:text-blue-900 underline">
+                                    정부24 상세 절차 보기 →
+                                </button>
+                            </div>
+                            <div class="mt-2 grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs sm:text-sm">
+                                <div class="p-3 rounded-lg bg-blue-50/60 border border-blue-100">
+                                    <span class="font-bold text-blue-900 block mb-1">방법 A. 온라인 신청 (정부24)</span>
+                                    <ul class="list-disc list-inside text-stone-700 space-y-1 text-xs">
+                                        <li>정부24(gov.kr) 로그인 후 <strong>‘농지대장 변경신청’</strong> 검색</li>
+                                        <li>변경 사유: 임대차 종료(해지) 선택</li>
+                                        <li>해지 합의서(또는 종료 증빙) 스캔본 첨부 후 제출 (수수료 무료)</li>
+                                    </ul>
+                                </div>
+                                <div class="p-3 rounded-lg bg-stone-50 border border-stone-200/80">
+                                    <span class="font-bold text-stone-800 block mb-1">방법 B. 오프라인 방문 신청</span>
+                                    <ul class="list-disc list-inside text-stone-700 space-y-1 text-xs">
+                                        <li>농지 소재지 관할 <strong>시·구·읍·면사무소</strong> 방문</li>
+                                        <li>지참: 신분증, 해지 합의서(또는 만료된 계약서 사본)</li>
+                                        <li>비치된 ‘농지대장 변경신청서’ 작성 제출</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </label>
+
+                    <label class="flex items-start gap-3 p-3 rounded-xl border border-stone-100 hover:bg-stone-50/80 cursor-pointer transition">
+                        <input type="checkbox" class="task-checkbox mt-1 w-5 h-5 rounded text-emerald-600 focus:ring-emerald-500 border-stone-300" data-id="step2-2">
+                        <div class="text-sm leading-relaxed">
+                            <span class="font-bold text-stone-800 block">처리 완료 후 농지대장 등본 확인 (접수 후 약 3~5일 소요)</span>
+                            <span class="text-stone-600 text-xs sm:text-sm">담당 공무원 승인 후 정부24 또는 무인민원발급기에서 ‘농지대장’을 발급해 임차인 란이 정상적으로 말소되었는지 확인합니다.</span>
+                        </div>
+                    </label>
+                </div>
+            </article>
+
+            <!-- 3단계 -->
+            <article class="bg-white rounded-2xl border border-stone-200/90 overflow-hidden card-shadow shadow-sm">
+                <div class="bg-stone-50 px-5 py-3.5 border-b border-stone-200/80 flex items-center justify-between">
+                    <div class="flex items-center gap-2.5">
+                        <span class="w-7 h-7 rounded-full bg-emerald-800 text-white text-xs font-bold flex items-center justify-center">3</span>
+                        <h3 class="font-bold text-stone-800 text-base sm:text-lg">임차인의 농업경영체 변경 안내</h3>
+                    </div>
+                    <span class="text-xs font-semibold px-2.5 py-1 bg-stone-200/80 text-stone-700 rounded-md">직불금 분쟁 예방</span>
+                </div>
+                <div class="p-5 space-y-3.5">
+                    <label class="flex items-start gap-3 p-3 rounded-xl border border-stone-100 hover:bg-stone-50/80 cursor-pointer transition">
+                        <input type="checkbox" class="task-checkbox mt-1 w-5 h-5 rounded text-emerald-600 focus:ring-emerald-500 border-stone-300" data-id="step3-1">
+                        <div class="text-sm leading-relaxed">
+                            <span class="font-bold text-stone-800 block">임차인에게 농관원 경영체 필지 제외 신청 요청</span>
+                            <span class="text-stone-600 text-xs sm:text-sm">임차인이 거주지 관할 <strong>국립농산물품질관리원(농관원)</strong>에 ‘농업경영체 변경등록 신청서’를 제출하여 해당 농지를 등록부에서 삭제하도록 안내합니다. (미삭제 시 추후 농지은행 매입 후 청년농 등 신규 임차인의 직불금 수령과 충돌할 수 있습니다.)</span>
+                        </div>
+                    </label>
+                </div>
+            </article>
+
+            <!-- 4단계 -->
+            <article class="bg-white rounded-2xl border border-stone-200/90 overflow-hidden card-shadow shadow-sm">
+                <div class="bg-stone-50 px-5 py-3.5 border-b border-stone-200/80 flex items-center justify-between">
+                    <div class="flex items-center gap-2.5">
+                        <span class="w-7 h-7 rounded-full bg-emerald-800 text-white text-xs font-bold flex items-center justify-center">4</span>
+                        <h3 class="font-bold text-stone-800 text-base sm:text-lg">농지은행 매입 심사 대비 및 현장 관리</h3>
+                    </div>
+                    <span class="text-xs font-semibold px-2.5 py-1 bg-emerald-100 text-emerald-800 rounded-md">소유권 이전 전까지</span>
+                </div>
+                <div class="p-5 space-y-3.5">
+                    <label class="flex items-start gap-3 p-3 rounded-xl border border-stone-100 hover:bg-stone-50/80 cursor-pointer transition">
+                        <input type="checkbox" class="task-checkbox mt-1 w-5 h-5 rounded text-emerald-600 focus:ring-emerald-500 border-stone-300" data-id="step4-1">
+                        <div class="text-sm leading-relaxed">
+                            <span class="font-bold text-stone-800 block">한국농어촌공사 ‘농지매입 신청 접수증’ 보관</span>
+                            <span class="text-stone-600 text-xs sm:text-sm">지자체 농지이용실태조사 또는 농지은행 담당자 확인 시 제시할 수 있도록 매입 신청 접수 확인 서류를 보관합니다.</span>
+                        </div>
+                    </label>
+
+                    <label class="flex items-start gap-3 p-3 rounded-xl border border-stone-100 hover:bg-stone-50/80 cursor-pointer transition">
+                        <input type="checkbox" class="task-checkbox mt-1 w-5 h-5 rounded text-emerald-600 focus:ring-emerald-500 border-stone-300" data-id="step4-2">
+                        <div class="text-sm leading-relaxed">
+                            <span class="font-bold text-stone-800 block">최소한의 제초 및 농지 형상 유지 관리</span>
+                            <span class="text-stone-600 text-xs sm:text-sm">농지은행은 즉시 영농이 가능한 우량 농지를 매입합니다. 매매계약 및 소유권 이전 등기 완료 전까지 <strong>연 1~2회 예초 작업</strong>을 하고 논둑 훼손이나 무단 쓰레기 투기를 방지하여 감정평가 감액 및 심사 반려를 예방합니다.</span>
+                        </div>
+                    </label>
+                </div>
+            </article>
+        </div>
+
+        <!-- [탭 2] 정부24 온라인 신청 상세 가이드 섹션 -->
+        <section id="section-gov24" class="tab-content hidden bg-white rounded-2xl p-5 sm:p-7 border border-stone-200/90 card-shadow shadow-sm space-y-6">
+            <div class="border-b border-stone-100 pb-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+                <div>
+                    <span class="text-xs font-bold text-blue-700 bg-blue-50 px-2.5 py-1 rounded-md">방문 없이 PC/모바일 처리</span>
+                    <h2 class="text-lg sm:text-xl font-bold text-stone-900 mt-2">정부24 「농지대장 변경신청」 온라인 가이드</h2>
+                    <p class="text-xs sm:text-sm text-stone-500 mt-0.5">수수료 무료 · 처리기간 약 3~5일 (관할 시·구·읍·면 담당자 확인 후 승인)</p>
+                </div>
+                <a href="https://www.gov.kr" target="_blank" rel="noopener noreferrer" class="no-print inline-flex items-center justify-center gap-1.5 px-4 py-2.5 bg-blue-600 hover:bg-blue-700 text-white text-xs sm:text-sm font-bold rounded-xl shadow-sm transition">
+                    정부24 바로가기
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+                    </svg>
+                </a>
+            </div>
+
+            <!-- 사전 준비물 안내 -->
+            <div class="bg-blue-50/70 border border-blue-200/80 rounded-xl p-4">
+                <h3 class="text-sm font-bold text-blue-950 flex items-center gap-1.5">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-blue-600" viewBox="0 0 20 20" fill="currentColor">
+                        <path d="M9 2a1 1 0 000 2h2a1 1 0 100-2H9z" />
+                        <path fill-rule="evenodd" d="M4 5a2 2 0 012-2 3 3 0 003 3h2a3 3 0 003-3 2 2 0 012 2v11a2 2 0 01-2 2H6a2 2 0 01-2-2V5zm3 4a1 1 0 000 2h.01a1 1 0 100-2H7zm3 0a1 1 0 000 2h3a1 1 0 100-2h-3zm-3 4a1 1 0 100 2h.01a1 1 0 100-2H7zm3 0a1 1 0 100 2h3a1 1 0 100-2h-3z" clip-rule="evenodd" />
+                    </svg>
+                    온라인 신청 전 준비물
+                </h3>
+                <ul class="mt-2 text-xs sm:text-sm text-blue-900 space-y-1 list-disc list-inside">
+                    <li><strong>간편인증(카카오톡·PASS·네이버 등)</strong> 또는 공동·금융인증서</li>
+                    <li><strong>증빙서류 파일 (PDF, JPG, PNG):</strong> 서명·날인이 완료된 ‘농지임대차 계약 해지 합의서’ 또는 계약 만료일이 명확히 기재된 ‘기존 농지임대차계약서’ 스캔본(스마트폰 선명한 촬영본 가능)</li>
+                </ul>
+            </div>
+
+            <!-- 단계별 스텝 -->
+            <div class="space-y-4">
+                <div class="flex gap-3.5 items-start">
+                    <div class="w-7 h-7 rounded-lg bg-blue-100 text-blue-800 font-bold text-sm flex items-center justify-center shrink-0 mt-0.5">1</div>
+                    <div>
+                        <h4 class="font-bold text-stone-800 text-sm sm:text-base">정부24 접속 및 민원 검색</h4>
+                        <p class="text-xs sm:text-sm text-stone-600 mt-1 leading-relaxed">
+                            정부24(gov.kr)에 로그인한 뒤, 메인 검색창에 <strong>‘농지대장 변경신청’</strong>을 입력하여 검색합니다. 검색 결과의 민원서비스 항목에서 <strong>[신청하기]</strong> 버튼을 클릭합니다.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="flex gap-3.5 items-start">
+                    <div class="w-7 h-7 rounded-lg bg-blue-100 text-blue-800 font-bold text-sm flex items-center justify-center shrink-0 mt-0.5">2</div>
+                    <div>
+                        <h4 class="font-bold text-stone-800 text-sm sm:text-base">신청인 구분 및 대상 농지 지번 조회</h4>
+                        <p class="text-xs sm:text-sm text-stone-600 mt-1 leading-relaxed">
+                            신청인 구분에서 <strong>‘농지소유자’</strong>를 선택하고 성명·연락처를 확인합니다. 이어서 농지 소재지(시·도, 시·군·구, 읍·면·동, 지번)를 검색하여 해당 필지를 선택합니다.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="flex gap-3.5 items-start">
+                    <div class="w-7 h-7 rounded-lg bg-blue-100 text-blue-800 font-bold text-sm flex items-center justify-center shrink-0 mt-0.5">3</div>
+                    <div>
+                        <h4 class="font-bold text-stone-800 text-sm sm:text-base">변경 내용 및 사유 입력 (임대차 종료/해지)</h4>
+                        <p class="text-xs sm:text-sm text-stone-600 mt-1 leading-relaxed">
+                            변경 항목에서 <strong>‘임대차 정보(이용현황) 변경’</strong>을 선택하고, 변경 사유에 <strong>‘임대차 기간 만료(또는 계약 해지)에 따른 임차인 말소’</strong> 및 종료 일자를 정확히 입력합니다.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="flex gap-3.5 items-start">
+                    <div class="w-7 h-7 rounded-lg bg-blue-100 text-blue-800 font-bold text-sm flex items-center justify-center shrink-0 mt-0.5">4</div>
+                    <div>
+                        <h4 class="font-bold text-stone-800 text-sm sm:text-base">구비서류 파일 첨부 및 민원 제출</h4>
+                        <p class="text-xs sm:text-sm text-stone-600 mt-1 leading-relaxed">
+                            준비한 <strong>농지임대차 계약 해지 합의서(또는 종료 증빙서류)</strong> 파일을 업로드한 후 [민원신청하기]를 누릅니다. 접수 후 관할 읍·면·동 담당자 검토를 거쳐 문자메시지로 처리 완료 안내가 발송됩니다.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- [탭 3] 농지임대차 계약 해지 합의서 표준 서식 섹션 -->
+        <section id="section-template" class="tab-content hidden bg-white rounded-2xl p-5 sm:p-7 border border-stone-200/90 card-shadow shadow-sm space-y-5">
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 border-b border-stone-100 pb-4">
+                <div>
+                    <h2 class="text-lg sm:text-xl font-bold text-stone-900">농지임대차 계약 해지 합의서 (표준 예시)</h2>
+                    <p class="text-xs sm:text-sm text-stone-500 mt-0.5">복사하여 한글(HWP)·워드 등에 붙여넣기 후 인쇄하여 서명·날인하세요.</p>
+                </div>
+                <button onclick="copyTemplate()" class="no-print inline-flex items-center justify-center gap-1.5 px-4 py-2.5 bg-emerald-700 hover:bg-emerald-800 text-white text-xs sm:text-sm font-bold rounded-xl shadow-sm transition">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3" />
+                    </svg>
+                    서식 문구 복사하기
+                </button>
+            </div>
+
+            <!-- 복사 알림 토스트 (인라인 메시지) -->
+            <div id="copy-toast" class="hidden bg-emerald-900 text-white text-xs sm:text-sm font-medium px-4 py-3 rounded-xl flex items-center justify-between">
+                <span>표준 서식 문구가 클립보드에 복사되었습니다! 문서 편집기에 붙여넣어 사용하세요.</span>
+                <button onclick="document.getElementById('copy-toast').classList.add('hidden')" class="text-emerald-300 hover:text-white ml-4">닫기</button>
+            </div>
+
+            <!-- 서식 본문 박스 -->
+            <div class="bg-stone-50 border border-stone-300 rounded-xl p-5 sm:p-7 font-serif text-stone-800 text-xs sm:text-sm leading-relaxed">
+                <pre id="template-text" class="whitespace-pre-wrap font-sans leading-7 text-stone-800">농지임대차 계약 해지(종료) 합의서
+
+1. 대상 농지의 표시
+  - 소재지: 경상남도 고성군 거류면 감서리 599-8, 599-9번지 (총 2필지)
+  - 지  목: 답
+  - 면  적: O,OOO ㎡ (필지별 면적 기재)
+
+2. 임대차 계약 종료 내용
+  - 당초 임대차 기간: 20OO년 OO월 OO일 ~ 20OO년 OO월 OO일
+  - 계약 종료(해지)일: 20OO년 OO월 OO일
+
+3. 합의 사항
+  ① 임대인(갑)과 임차인(을)은 상호 합의(또는 기간 만료)에 따라 위 표시 농지에 대한 임대차 계약을 위 종료일자로 정히 해지하며, 임차인은 농작물 수확 및 농기구·자재 철거를 완료하고 본 농지를 임대인에게 인도한다.
+  ② 본 계약 종료와 관련하여 임차료 정산 및 원상복구가 모두 완료되었음을 확인하며, 향후 상호 간 어떠한 민·형사상 이의나 비용 청구를 제기하지 않는다.
+  ③ 임대인과 임차인은 본 합의서에 따라 관할 행정기관(시·구·읍·면사무소)의 농지대장 변경(임차인 말소) 및 국립농산물품질관리원의 농업경영체 변경 등록 절차에 상호 협조한다.
+
+위 합의 내용을 증명하기 위하여 본 합의서 2통을 작성하고 임대인과 임차인이 각각 서명·날인하여 1통씩 보관한다.
+
+20OO년   OO월   OO일
+
+[임대인 (토지소유자)]
+  - 성        명 :                    (서명 또는 인)
+  - 주민등록번호 : 
+  - 주        소 : 
+  - 연   락   처 : 
+
+[임차인 (경작자)]
+  - 성        명 :                    (서명 또는 인)
+  - 주민등록번호 : 
+  - 주        소 : 
+  - 연   락   처 : </pre>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- 푸터 -->
+    <footer class="max-w-4xl mx-auto px-4 sm:px-6 py-6 text-center text-xs text-stone-500 border-t border-stone-200/80 mt-8">
+        <p>본 가이드는 대한민국 농지법 및 한국농어촌공사 농지은행 업무 기준을 바탕으로 작성된 참고용 체크리스트입니다.</p>
+        <p class="mt-1">세부 필지별 행정 처리는 관할 시·구·읍·면사무소 농지담당 부서 및 한국농어촌공사 지사(1577-7770)를 통해 최종 확인하시기 바랍니다.</p>
+    </footer>
+
+    <script>
+        // 로컬 스토리지 키
+        const STORAGE_KEY = 'farmland_termination_checklist_v1';
+
+        // 페이지 로드 시 저장된 체크 상태 복원
+        document.addEventListener('DOMContentLoaded', () => {
+            const savedState = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+            const checkboxes = document.querySelectorAll('.task-checkbox');
+
+            checkboxes.forEach(cb => {
+                const id = cb.getAttribute('data-id');
+                if (savedState[id]) {
+                    cb.checked = true;
+                }
+                cb.addEventListener('change', () => {
+                    saveAndUpdateProgress();
+                });
+            });
+
+            updateProgressUI();
+        });
+
+        // 체크 상태 저장 및 진행률 업데이트
+        function saveAndUpdateProgress() {
+            const checkboxes = document.querySelectorAll('.task-checkbox');
+            const state = {};
+            checkboxes.forEach(cb => {
+                state[cb.getAttribute('data-id')] = cb.checked;
+            });
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+            updateProgressUI();
+        }
+
+        // 진행률 UI 계산 및 반영
+        function updateProgressUI() {
+            const checkboxes = document.querySelectorAll('.task-checkbox');
+            const total = checkboxes.length;
+            let checkedCount = 0;
+
+            checkboxes.forEach(cb => {
+                if (cb.checked) checkedCount++;
+            });
+
+            const percentage = total === 0 ? 0 : Math.round((checkedCount / total) * 100);
+            document.getElementById('progress-bar').style.width = percentage + '%';
+            document.getElementById('progress-text').textContent = `${percentage}% 완료 (${checkedCount} / ${total})`;
+        }
+
+        // 체크리스트 초기화
+        function resetChecklist() {
+            const checkboxes = document.querySelectorAll('.task-checkbox');
+            checkboxes.forEach(cb => cb.checked = false);
+            localStorage.removeItem(STORAGE_KEY);
+            updateProgressUI();
+        }
+
+        // 탭 전환 기능
+        function switchTab(tabName) {
+            const sections = {
+                all: document.getElementById('section-checklist'),
+                gov24: document.getElementById('section-gov24'),
+                template: document.getElementById('section-template')
+            };
+
+            const buttons = {
+                all: document.getElementById('tab-all'),
+                gov24: document.getElementById('tab-gov24'),
+                template: document.getElementById('tab-template')
+            };
+
+            // 모든 섹션 숨김 처리 및 버튼 스타일 초기화
+            Object.keys(sections).forEach(key => {
+                sections[key].classList.add('hidden');
+                buttons[key].classList.remove('bg-white', 'text-emerald-900', 'font-bold', 'shadow-sm');
+                buttons[key].classList.add('text-stone-600', 'font-semibold');
+            });
+
+            // 선택된 탭 활성화
+            sections[tabName].classList.remove('hidden');
+            buttons[tabName].classList.remove('text-stone-600', 'font-semibold');
+            buttons[tabName].classList.add('bg-white', 'text-emerald-900', 'font-bold', 'shadow-sm');
+
+            // 상단으로 부드럽게 스크롤
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // 표준 서식 텍스트 복사 기능 (iFrame 호환 execCommand 사용)
+        function copyTemplate() {
+            const text = document.getElementById('template-text').innerText;
+            const textarea = document.createElement('textarea');
+            textarea.value = text;
+            textarea.style.position = 'fixed';
+            textarea.style.opacity = '0';
+            document.body.appendChild(textarea);
+            textarea.select();
+            try {
+                document.execCommand('copy');
+                const toast = document.getElementById('copy-toast');
+                toast.classList.remove('hidden');
+                setTimeout(() => {
+                    toast.classList.add('hidden');
+                }, 4000);
+            } catch (err) {
+                console.error('복사 실패:', err);
+            }
+            document.body.removeChild(textarea);
+        }
+    </script>
+</body>
+</html>
