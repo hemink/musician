@@ -1,0 +1,1229 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>성장주사 필요 개수 계산기 (36 IU 고정)</title>
+
+    <!-- Mobile Web App / Home Screen Optimization -->
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="성장주사 36IU">
+    <meta name="theme-color" content="#0d9488">
+
+    <!-- Inline SVG Favicon & App Icon -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%2314b8a6'/%3E%3Cstop offset='100%25' stop-color='%230284c7'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Cpath d='M45 19L19 45M19 45h9M19 45v-9M41 15l8 8M37 19l8 8M26 30l8 8M22 34l8 8' stroke='white' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E">
+    <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%2314b8a6'/%3E%3Cstop offset='100%25' stop-color='%230284c7'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='180' height='180' rx='40' fill='url(%23g)'/%3E%3Cpath d='M126 54L54 126M54 126h26M54 126v-26M114 42l24 24M102 54l24 24M74 82l24 24M62 94l24 24' stroke='white' stroke-width='10' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E">
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Pretendard & Inter Font -->
+    <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Pretendard', 'Inter', '-apple-system', 'BlinkMacSystemFont', 'system-ui', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased min-h-screen selection:bg-teal-100 selection:text-teal-900">
+
+    <!-- Top Navigation / Header -->
+    <header class="bg-white/90 backdrop-blur-md border-b border-slate-200/80 sticky top-0 z-30">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3.5 flex items-center justify-between gap-3">
+            <div class="flex items-center gap-3 min-w-0">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-teal-500 to-sky-600 flex items-center justify-center text-white shadow-sm shadow-teal-500/20 shrink-0">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 4.5l-15 15m0 0h4.5m-4.5 0v-4.5m11.25-6.75l3-3m-3 3l-2.25-2.25m2.25 2.25l2.25 2.25M9 12l3 3m-1.5-4.5l3 3" />
+                    </svg>
+                </div>
+                <div class="min-w-0">
+                    <div class="flex items-center gap-2 flex-wrap">
+                        <h1 class="text-base sm:text-lg font-bold text-slate-900 tracking-tight leading-tight truncate">성장주사 필요 개수 계산기</h1>
+                        <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-bold bg-teal-50 text-teal-700 border border-teal-200/80 shrink-0">36 IU 고정</span>
+                    </div>
+                    <p class="text-xs text-slate-500 hidden sm:block mt-0.5">36 IU 카트리지 전용 · 다음 진료일까지 필요한 개수와 소진일을 자동 계산합니다</p>
+                </div>
+            </div>
+
+            <div class="flex items-center gap-2 shrink-0">
+                <button type="button" id="btnResetTrigger" class="inline-flex items-center gap-1.5 px-3 py-2 text-xs sm:text-sm font-medium text-slate-600 bg-slate-100 hover:bg-slate-200/80 rounded-xl transition-colors">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+                    </svg>
+                    <span>초기화</span>
+                </button>
+                <button type="button" id="btnCopyTop" class="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs sm:text-sm font-semibold text-white bg-teal-600 hover:bg-teal-700 active:scale-[0.98] rounded-xl shadow-sm shadow-teal-600/20 transition-all">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+                    </svg>
+                    <span class="hidden sm:inline">요약 복사</span>
+                    <span class="sm:hidden">복사</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="max-w-6xl mx-auto px-4 sm:px-6 py-6 sm:py-8">
+        <!-- Validation Alert Banner -->
+        <div id="errorBanner" class="hidden mb-6 p-4 rounded-2xl bg-rose-50 border border-rose-200 text-rose-800 flex items-start gap-3 shadow-sm">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-rose-500 shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+            </svg>
+            <div class="text-sm leading-relaxed">
+                <p class="font-semibold">입력값을 확인해 주세요</p>
+                <p id="errorMessage" class="text-rose-700 mt-0.5"></p>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+            <!-- LEFT COLUMN: Inputs (7 cols on desktop) -->
+            <div class="lg:col-span-7 space-y-6">
+
+                <!-- 1. 날짜 및 투여 일정 섹션 -->
+                <section class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-5 sm:p-6">
+                    <div class="flex items-center justify-between mb-5">
+                        <div class="flex items-center gap-2.5">
+                            <span class="w-7 h-7 rounded-lg bg-sky-50 text-sky-600 font-bold text-sm flex items-center justify-center">1</span>
+                            <h2 class="text-base sm:text-lg font-bold text-slate-900">날짜 및 투여 일정</h2>
+                        </div>
+                        <span id="badgeDDayInline" class="px-2.5 py-1 rounded-full text-xs font-semibold bg-sky-50 text-sky-700 border border-sky-100">D-30</span>
+                    </div>
+
+                    <!-- Date Pickers -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label for="startDate" class="block text-xs font-semibold text-slate-600 mb-1.5">시작 기준일</label>
+                            <input type="date" id="startDate" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50/50 text-slate-800 font-medium text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-teal-500/30 focus:border-teal-500 transition-all">
+                        </div>
+                        <div>
+                            <label for="nextDate" class="block text-xs font-semibold text-slate-600 mb-1.5">다음 진료일</label>
+                            <input type="date" id="nextDate" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50/50 text-slate-800 font-medium text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-teal-500/30 focus:border-teal-500 transition-all">
+                        </div>
+                    </div>
+
+                    <!-- Quick Period Buttons (+1, +2, +3, +4, +6 months) -->
+                    <div class="mt-3.5">
+                        <span class="block text-xs font-medium text-slate-500 mb-2">빠른 기간 선택 (시작일 기준)</span>
+                        <div class="grid grid-cols-3 sm:grid-cols-5 gap-2">
+                            <button type="button" data-months="1" class="quick-period-btn py-2 px-2 text-xs sm:text-sm font-medium rounded-xl border border-slate-200 bg-white text-slate-700 hover:border-teal-400 hover:bg-teal-50/50 hover:text-teal-700 transition-all">+1개월</button>
+                            <button type="button" data-months="2" class="quick-period-btn py-2 px-2 text-xs sm:text-sm font-medium rounded-xl border border-slate-200 bg-white text-slate-700 hover:border-teal-400 hover:bg-teal-50/50 hover:text-teal-700 transition-all">+2개월</button>
+                            <button type="button" data-months="3" class="quick-period-btn py-2 px-2 text-xs sm:text-sm font-medium rounded-xl border border-slate-200 bg-white text-slate-700 hover:border-teal-400 hover:bg-teal-50/50 hover:text-teal-700 transition-all">+3개월</button>
+                            <button type="button" data-months="4" class="quick-period-btn py-2 px-2 text-xs sm:text-sm font-medium rounded-xl border border-slate-200 bg-white text-slate-700 hover:border-teal-400 hover:bg-teal-50/50 hover:text-teal-700 transition-all">+4개월</button>
+                            <button type="button" data-months="6" class="quick-period-btn py-2 px-2 text-xs sm:text-sm font-medium rounded-xl border border-slate-200 bg-white text-slate-700 hover:border-teal-400 hover:bg-teal-50/50 hover:text-teal-700 transition-all">+6개월</button>
+                        </div>
+                    </div>
+
+                    <!-- Check Options -->
+                    <div class="mt-4 pt-4 border-t border-slate-100 grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <label class="flex items-center gap-2.5 p-3 rounded-xl border border-slate-200/80 bg-slate-50/40 hover:bg-slate-50 cursor-pointer transition-colors select-none">
+                            <input type="checkbox" id="alreadyInjectedToday" class="w-4 h-4 rounded text-teal-600 focus:ring-teal-500 border-slate-300">
+                            <span class="text-xs sm:text-sm font-medium text-slate-700">오늘 이미 투여함 <span class="text-slate-400 font-normal">(내일부터)</span></span>
+                        </label>
+                        <label class="flex items-center gap-2.5 p-3 rounded-xl border border-slate-200/80 bg-slate-50/40 hover:bg-slate-50 cursor-pointer transition-colors select-none">
+                            <input type="checkbox" id="includeAppointmentDay" class="w-4 h-4 rounded text-teal-600 focus:ring-teal-500 border-slate-300">
+                            <span class="text-xs sm:text-sm font-medium text-slate-700">진료 당일 투여 포함</span>
+                        </label>
+                    </div>
+
+                    <!-- Frequency Selection -->
+                    <div class="mt-5 pt-4 border-t border-slate-100">
+                        <label class="block text-xs font-semibold text-slate-600 mb-2.5">투여 빈도</label>
+                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2" id="frequencyGroup">
+                            <button type="button" data-freq="daily" class="freq-btn py-2.5 px-3 rounded-xl text-xs sm:text-sm font-semibold border transition-all text-center">매일 (주 7회)</button>
+                            <button type="button" data-freq="6days" class="freq-btn py-2.5 px-3 rounded-xl text-xs sm:text-sm font-semibold border transition-all text-center">주 6회</button>
+                            <button type="button" data-freq="5days" class="freq-btn py-2.5 px-3 rounded-xl text-xs sm:text-sm font-semibold border transition-all text-center">주 5회</button>
+                            <button type="button" data-freq="weekly" class="freq-btn py-2.5 px-3 rounded-xl text-xs sm:text-sm font-semibold border transition-all text-center">주 1회</button>
+                        </div>
+
+                        <!-- Weekday Selector -->
+                        <div id="weekdaySelectorContainer" class="hidden mt-3.5 p-3.5 rounded-xl bg-sky-50/60 border border-sky-100">
+                            <div class="flex items-center justify-between mb-2.5">
+                                <span id="weekdaySelectorLabel" class="text-xs font-semibold text-sky-900">휴약 요일 선택 (1개)</span>
+                                <span id="weekdaySelectorHint" class="text-[11px] text-sky-600">선택된 요일은 주사를 쉽니다</span>
+                            </div>
+                            <div class="grid grid-cols-7 gap-1.5" id="weekdayButtons">
+                                <!-- Generated by JS -->
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 2. 투여 용량 및 잔량 사용 방식 섹션 (36 IU 고정) -->
+                <section class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-5 sm:p-6">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-5">
+                        <div class="flex items-center gap-2.5">
+                            <span class="w-7 h-7 rounded-lg bg-teal-50 text-teal-600 font-bold text-sm flex items-center justify-center">2</span>
+                            <h2 class="text-base sm:text-lg font-bold text-slate-900">투여 용량 및 사용 방식</h2>
+                        </div>
+
+                        <!-- Fixed Cartridge Spec Badge -->
+                        <div class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-teal-50 border border-teal-200/80 text-teal-800 text-xs font-bold">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5 text-teal-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+                            </svg>
+                            <span>카트리지 규격: 36 IU (고정)</span>
+                        </div>
+                    </div>
+
+                    <!-- 1회 투여 용량 (IU) with -0.1 / +0.1 steppers -->
+                    <div>
+                        <div class="flex items-center justify-between mb-1.5">
+                            <label for="dosePerInjection" class="block text-xs font-semibold text-slate-600">1회 투여 용량 (IU)</label>
+                            <span id="dosePerCartridgeBadge" class="text-[11px] font-medium text-teal-700 bg-teal-50/80 px-2 py-0.5 rounded-md">1카트리지당 약 12회 투여</span>
+                        </div>
+
+                        <div class="flex items-center gap-2">
+                            <button type="button" id="btnDoseMinus" class="h-12 px-4 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 active:scale-[0.98] text-slate-700 font-bold text-sm transition-all shrink-0">−0.1</button>
+                            <div class="relative flex-1">
+                                <input type="number" id="dosePerInjection" inputmode="decimal" step="0.1" min="0.1" placeholder="예: 3.0" class="w-full h-12 pl-4 pr-12 rounded-xl border border-slate-200 bg-slate-50/50 text-slate-900 font-bold text-lg text-center focus:bg-white focus:outline-none focus:ring-2 focus:ring-teal-500/30 focus:border-teal-500 transition-all tabular-nums">
+                                <span class="absolute right-4 top-1/2 -translate-y-1/2 text-xs font-bold text-slate-400">IU</span>
+                            </div>
+                            <button type="button" id="btnDosePlus" class="h-12 px-4 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 active:scale-[0.98] text-slate-700 font-bold text-sm transition-all shrink-0">+0.1</button>
+                        </div>
+                    </div>
+
+                    <!-- Remainder Handling Mode -->
+                    <div class="mt-5 pt-4 border-t border-slate-100">
+                        <label class="block text-xs font-semibold text-slate-600 mb-2.5">잔량 처리 방식</label>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <button type="button" data-mode="combine" class="mode-btn text-left p-3.5 rounded-xl border transition-all">
+                                <div class="flex items-center justify-between mb-1">
+                                    <span class="text-sm font-bold">합산 사용 (이어쓰기)</span>
+                                    <span class="mode-check w-4 h-4 rounded-full border-2 flex items-center justify-center"></span>
+                                </div>
+                                <p class="text-xs leading-relaxed opacity-80">카트리지 끝 잔량을 다음 카트리지와 합산해 투여 (총 필요 용량 ÷ 36 IU)</p>
+                            </button>
+                            <button type="button" data-mode="discard" class="mode-btn text-left p-3.5 rounded-xl border transition-all">
+                                <div class="flex items-center justify-between mb-1">
+                                    <span class="text-sm font-bold">단독 사용 (잔량 폐기)</span>
+                                    <span class="mode-check w-4 h-4 rounded-full border-2 flex items-center justify-center"></span>
+                                </div>
+                                <p class="text-xs leading-relaxed opacity-80">1회 투여량 미만으로 남은 잔량은 폐기 (카트리지당 투여 횟수 기준)</p>
+                            </button>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 3. 현재 보유량 및 여유분 섹션 (Collapsible Card) -->
+                <section class="bg-white rounded-2xl border border-slate-200/80 shadow-sm overflow-hidden">
+                    <button type="button" id="toggleStockSection" class="w-full px-5 sm:px-6 py-4 flex items-center justify-between hover:bg-slate-50/80 transition-colors text-left">
+                        <div class="flex items-center gap-2.5">
+                            <span class="w-7 h-7 rounded-lg bg-cyan-50 text-cyan-600 font-bold text-sm flex items-center justify-center">3</span>
+                            <div>
+                                <h2 class="text-base sm:text-lg font-bold text-slate-900">현재 보유량 및 여유분</h2>
+                                <p id="stockCollapsedSummary" class="text-xs text-slate-500 mt-0.5">집에 남아있는 카트리지와 예비 투여 횟수를 반영합니다</p>
+                            </div>
+                        </div>
+                        <svg id="stockChevron" xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-slate-400 transition-transform duration-200 rotate-180" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+                        </svg>
+                    </button>
+
+                    <div id="stockSectionBody" class="px-5 sm:px-6 pb-6 pt-2 border-t border-slate-100">
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mt-3">
+                            <!-- Unopened Cartridges (36 IU each) -->
+                            <div>
+                                <label for="ownedPens" class="block text-xs font-semibold text-slate-600 mb-1.5">미개봉 카트리지 (36 IU)</label>
+                                <div class="flex items-center">
+                                    <button type="button" data-step-target="ownedPens" data-step="-1" class="stepper-btn w-10 h-11 rounded-l-xl border border-r-0 border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-600 font-bold flex items-center justify-center transition-colors">−</button>
+                                    <input type="number" id="ownedPens" inputmode="numeric" min="0" step="1" value="0" class="w-full h-11 text-center border border-slate-200 bg-white text-slate-900 font-semibold text-sm focus:outline-none focus:ring-2 focus:ring-teal-500/30 focus:border-teal-500 z-10 tabular-nums">
+                                    <button type="button" data-step-target="ownedPens" data-step="1" class="stepper-btn w-10 h-11 rounded-r-xl border border-l-0 border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-600 font-bold flex items-center justify-center transition-colors">+</button>
+                                </div>
+                                <span class="block text-[11px] text-slate-400 mt-1">단위: 개 (1개 = 36 IU)</span>
+                            </div>
+
+                            <!-- Current Open Cartridge Remaining (0 ~ 36 IU) -->
+                            <div>
+                                <label for="currentPenRemaining" class="block text-xs font-semibold text-slate-600 mb-1.5">사용 중인 카트리지 잔량</label>
+                                <div class="relative">
+                                    <input type="number" id="currentPenRemaining" inputmode="decimal" min="0" max="36" step="0.1" value="0" class="w-full h-11 pl-3.5 pr-11 rounded-xl border border-slate-200 bg-slate-50/50 text-slate-900 font-semibold text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-teal-500/30 focus:border-teal-500 transition-all tabular-nums">
+                                    <span class="absolute right-3 top-1/2 -translate-y-1/2 text-xs font-bold text-slate-400">IU</span>
+                                </div>
+                                <span class="block text-[11px] text-slate-400 mt-1">0 ~ 36 IU 사이 입력</span>
+                            </div>
+
+                            <!-- Buffer Doses -->
+                            <div>
+                                <label for="bufferDoses" class="block text-xs font-semibold text-slate-600 mb-1.5">여유분 (예비 투여 횟수)</label>
+                                <div class="flex items-center">
+                                    <button type="button" data-step-target="bufferDoses" data-step="-1" class="stepper-btn w-10 h-11 rounded-l-xl border border-r-0 border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-600 font-bold flex items-center justify-center transition-colors">−</button>
+                                    <input type="number" id="bufferDoses" inputmode="numeric" min="0" step="1" value="0" class="w-full h-11 text-center border border-slate-200 bg-white text-slate-900 font-semibold text-sm focus:outline-none focus:ring-2 focus:ring-teal-500/30 focus:border-teal-500 z-10 tabular-nums">
+                                    <button type="button" data-step-target="bufferDoses" data-step="1" class="stepper-btn w-10 h-11 rounded-r-xl border border-l-0 border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-600 font-bold flex items-center justify-center transition-colors">+</button>
+                                </div>
+                                <span class="block text-[11px] text-slate-400 mt-1">진료 연기 대비 추가 횟수</span>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <!-- RIGHT COLUMN: Real-Time Calculation Dashboard (5 cols on desktop, sticky) -->
+            <div class="lg:col-span-5 lg:sticky lg:top-24 space-y-5">
+
+                <!-- Primary Highlight Result Card -->
+                <div class="rounded-2xl bg-gradient-to-br from-teal-600 via-teal-600 to-sky-700 text-white p-6 shadow-lg shadow-teal-900/10 relative overflow-hidden">
+                    <div class="absolute -right-8 -top-8 w-36 h-36 rounded-full bg-white/10 pointer-events-none"></div>
+                    <div class="absolute -left-10 -bottom-12 w-40 h-40 rounded-full bg-sky-400/15 pointer-events-none"></div>
+
+                    <div class="relative z-10">
+                        <div class="flex items-center justify-between gap-2 mb-4">
+                            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-white/15 backdrop-blur-sm">
+                                <span class="w-2 h-2 rounded-full bg-emerald-300 animate-pulse"></span>
+                                36 IU 실시간 계산
+                            </span>
+                            <span id="resModeBadge" class="text-xs font-medium text-teal-100">합산 사용 기준</span>
+                        </div>
+
+                        <!-- Main Prescription Count -->
+                        <div class="flex items-baseline justify-between border-b border-white/15 pb-5">
+                            <div>
+                                <p class="text-sm font-medium text-teal-50">추가 처방 필요 카트리지</p>
+                                <p id="resSubStatus" class="text-xs text-teal-100/90 mt-1">보유량 반영 후 처방받을 개수</p>
+                            </div>
+                            <div class="text-right">
+                                <span id="resAdditionalPens" class="text-5xl font-extrabold tracking-tight tabular-nums">0</span>
+                                <span class="text-lg font-semibold text-teal-100 ml-1">개</span>
+                            </div>
+                        </div>
+
+                        <!-- Total Needed (Including Owned) -->
+                        <div class="pt-4 flex items-center justify-between text-sm">
+                            <span class="text-teal-50 font-medium">총 필요 카트리지 (보유분 포함)</span>
+                            <span class="font-bold text-lg tabular-nums"><span id="resTotalPens">0</span>개</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Detailed Metrics & Timeline Card -->
+                <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-5 sm:p-6 space-y-5">
+                    <h3 class="text-sm font-bold text-slate-800 flex items-center gap-2">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-teal-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+                        </svg>
+                        상세 계산 요약 (IU 기준)
+                    </h3>
+
+                    <!-- 2x2 Metric Grid -->
+                    <div class="grid grid-cols-2 gap-3">
+                        <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-100">
+                            <p class="text-xs font-medium text-slate-500">남은 일수 / 투여 횟수</p>
+                            <p class="text-base sm:text-lg font-bold text-slate-900 mt-1 tabular-nums">
+                                <span id="resDDay">D-30</span>
+                                <span class="text-slate-300 font-normal mx-1">|</span>
+                                <span id="resTotalDoses" class="text-teal-700">30회</span>
+                            </p>
+                            <p id="resDosesBreakdown" class="text-[11px] text-slate-500 mt-0.5">일정 30회</p>
+                        </div>
+
+                        <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-100">
+                            <p class="text-xs font-medium text-slate-500">총 필요 용량</p>
+                            <p class="text-base sm:text-lg font-bold text-slate-900 mt-1 tabular-nums">
+                                <span id="resTotalVolume">0</span> <span class="text-xs font-semibold text-slate-500">IU</span>
+                            </p>
+                            <p id="resDosePerPenInfo" class="text-[11px] text-slate-500 mt-0.5">1개(36 IU)당 약 12회</p>
+                        </div>
+
+                        <div class="p-3.5 rounded-xl bg-sky-50/60 border border-sky-100/80">
+                            <p class="text-xs font-medium text-sky-700">현재 보유 총 용량</p>
+                            <p class="text-base sm:text-lg font-bold text-sky-950 mt-1 tabular-nums">
+                                <span id="resOwnedVolume">0</span> <span class="text-xs font-semibold text-sky-600">IU</span>
+                            </p>
+                            <p id="resOwnedDoses" class="text-[11px] text-sky-700 mt-0.5">보유분으로 0회 가능</p>
+                        </div>
+
+                        <div class="p-3.5 rounded-xl bg-teal-50/60 border border-teal-100/80">
+                            <p class="text-xs font-medium text-teal-700">처방 후 예상 잔량</p>
+                            <p class="text-base sm:text-lg font-bold text-teal-950 mt-1 tabular-nums">
+                                <span id="resRemainingVolume">0</span> <span class="text-xs font-semibold text-teal-600">IU</span>
+                            </p>
+                            <p id="resExtraDoses" class="text-[11px] text-teal-700 mt-0.5">진료일 기준 · 추가 0회</p>
+                        </div>
+                    </div>
+
+                    <!-- Visual Progress Bar & Stock Depletion Timeline -->
+                    <div class="pt-4 border-t border-slate-100">
+                        <div class="flex items-center justify-between text-xs mb-2">
+                            <span class="font-semibold text-slate-700">보유분 커버리지 & 소진 타임라인</span>
+                            <span id="resCoveragePercent" class="font-bold text-teal-600 tabular-nums">0%</span>
+                        </div>
+
+                        <!-- Stacked Progress Bar -->
+                        <div class="w-full h-3 bg-slate-100 rounded-full overflow-hidden flex">
+                            <div id="barOwned" class="h-full bg-gradient-to-r from-sky-400 to-teal-500 transition-all duration-300" style="width: 0%"></div>
+                            <div id="barNeeded" class="h-full bg-amber-300/80 transition-all duration-300" style="width: 100%"></div>
+                        </div>
+
+                        <!-- Timeline Milestones -->
+                        <div class="flex items-center justify-between text-[11px] text-slate-500 mt-2">
+                            <span class="flex items-center gap-1.5">
+                                <span class="w-2 h-2 rounded-full bg-teal-500"></span>
+                                보유분 (<span id="legendOwned">0회</span>)
+                            </span>
+                            <span class="flex items-center gap-1.5">
+                                <span class="w-2 h-2 rounded-full bg-amber-300"></span>
+                                추가 필요 (<span id="legendNeeded">0회</span>)
+                            </span>
+                        </div>
+
+                        <!-- Timeline Dates Row -->
+                        <div class="mt-3 grid grid-cols-3 gap-2 text-center bg-slate-50/80 rounded-xl p-2.5 border border-slate-100">
+                            <div>
+                                <p class="text-[10px] font-medium text-slate-400">시작일</p>
+                                <p id="tlStartDate" class="text-[11px] font-bold text-slate-700 mt-0.5 tabular-nums">-</p>
+                            </div>
+                            <div class="border-x border-slate-200/80 px-1">
+                                <p class="text-[10px] font-medium text-teal-600">보유분 소진일</p>
+                                <p id="tlDepletionDate" class="text-[11px] font-bold text-teal-700 mt-0.5 tabular-nums">-</p>
+                            </div>
+                            <div>
+                                <p class="text-[10px] font-medium text-sky-600">다음 진료일</p>
+                                <p id="tlNextDate" class="text-[11px] font-bold text-sky-700 mt-0.5 tabular-nums">-</p>
+                            </div>
+                        </div>
+
+                        <!-- Depletion Detail Box -->
+                        <div class="mt-3 p-3.5 rounded-xl bg-slate-50 border border-slate-200/70 flex items-start gap-3">
+                            <div class="w-8 h-8 rounded-lg bg-white border border-slate-200 flex items-center justify-center text-teal-600 shrink-0 mt-0.5">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                                </svg>
+                            </div>
+                            <div class="text-xs leading-relaxed">
+                                <p class="font-bold text-slate-800" id="resDepletionTitle">보유분 소진 예상일</p>
+                                <p class="text-slate-600 mt-0.5" id="resDepletionDesc">현재 보유 중인 카트리지가 없습니다.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Copy Button inside Dashboard -->
+                    <button type="button" id="btnCopyBottom" class="w-full py-3.5 px-4 rounded-xl bg-slate-900 hover:bg-slate-800 active:scale-[0.99] text-white text-sm font-semibold flex items-center justify-center gap-2 transition-all shadow-sm">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3" />
+                        </svg>
+                        <span>진료용 요약 복사하기</span>
+                    </button>
+                </div>
+
+                <!-- Medical Disclaimer -->
+                <p class="text-[11px] text-slate-400 leading-relaxed px-1">
+                    ※ 본 계산기는 36 IU 카트리지 기준 참고용 도구입니다. 실제 처방 개수는 주사 기기별 프라이밍(공기 빼기) 소모량 및 담당 전문의의 처방에 따라 달라질 수 있습니다.
+                </p>
+            </div>
+        </div>
+    </main>
+
+    <!-- Custom Reset Confirmation Modal (No native confirm()) -->
+    <div id="resetModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/40 backdrop-blur-xs">
+        <div class="bg-white rounded-2xl max-w-sm w-full p-6 shadow-xl border border-slate-100">
+            <h3 class="text-base font-bold text-slate-900">입력값을 초기화할까요?</h3>
+            <p class="text-sm text-slate-500 mt-1.5 leading-relaxed">저장된 1회 투여 용량, 보유량 및 일정 설정이 모두 기본값으로 되돌아갑니다.</p>
+            <div class="mt-5 flex items-center justify-end gap-2">
+                <button type="button" id="btnResetCancel" class="px-4 py-2 rounded-xl text-sm font-medium text-slate-600 bg-slate-100 hover:bg-slate-200 transition-colors">취소</button>
+                <button type="button" id="btnResetConfirm" class="px-4 py-2 rounded-xl text-sm font-semibold text-white bg-rose-600 hover:bg-rose-700 transition-colors">초기화</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 translate-y-3 transition-all duration-300">
+        <div class="px-4 py-2.5 rounded-xl bg-slate-900/95 text-white text-xs sm:text-sm font-medium shadow-lg flex items-center gap-2 whitespace-nowrap">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-emerald-400 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+            </svg>
+            <span id="toastMessage">복사되었습니다</span>
+        </div>
+    </div>
+
+    <!-- Application Logic -->
+    <script>
+        (function () {
+            'use strict';
+
+            // =================================================================
+            // 1. Constants & Default State (36 IU Fixed)
+            // =================================================================
+            const STORAGE_KEY = 'gh_calc_36iu_v1';
+            const FIXED_CARTRIDGE_IU = 36;
+            const EPS = 1e-7; // Floating-point tolerance
+            const WEEKDAYS_KO = ['일', '월', '화', '수', '목', '금', '토'];
+
+            /**
+             * Format Date into local YYYY-MM-DD
+             */
+            function formatDateInput(date) {
+                const y = date.getFullYear();
+                const m = String(date.getMonth() + 1).padStart(2, '0');
+                const d = String(date.getDate()).padStart(2, '0');
+                return `${y}-${m}-${d}`;
+            }
+
+            /**
+             * Parse YYYY-MM-DD safely into local midnight Date
+             */
+            function parseLocalDate(str) {
+                if (!str) return null;
+                const parts = str.split('-').map(Number);
+                if (parts.length !== 3 || parts.some(isNaN)) return null;
+                return new Date(parts[0], parts[1] - 1, parts[2]);
+            }
+
+            /**
+             * Format Date for Korean display: YYYY.MM.DD (요일)
+             */
+            function formatKoreanDate(date) {
+                if (!date) return '-';
+                const y = date.getFullYear();
+                const m = String(date.getMonth() + 1).padStart(2, '0');
+                const d = String(date.getDate()).padStart(2, '0');
+                const w = WEEKDAYS_KO[date.getDay()];
+                return `${y}.${m}.${d} (${w})`;
+            }
+
+            /**
+             * Format Date compactly for timeline: MM.DD (요일)
+             */
+            function formatShortDate(date) {
+                if (!date) return '-';
+                const m = String(date.getMonth() + 1).padStart(2, '0');
+                const d = String(date.getDate()).padStart(2, '0');
+                const w = WEEKDAYS_KO[date.getDay()];
+                return `${m}.${d} (${w})`;
+            }
+
+            function addDays(date, days) {
+                const d = new Date(date.getFullYear(), date.getMonth(), date.getDate());
+                d.setDate(d.getDate() + days);
+                return d;
+            }
+
+            function addMonths(date, months) {
+                const targetMonth = date.getMonth() + months;
+                const d = new Date(date.getFullYear(), targetMonth, 1);
+                const maxDay = new Date(d.getFullYear(), d.getMonth() + 1, 0).getDate();
+                d.setDate(Math.min(date.getDate(), maxDay));
+                return d;
+            }
+
+            function fmtNum(val) {
+                if (!isFinite(val) || isNaN(val)) return '0';
+                const rounded = Math.round(val * 100) / 100;
+                return rounded.toLocaleString('ko-KR', { maximumFractionDigits: 2 });
+            }
+
+            function getDefaultState() {
+                const today = new Date();
+                const plus30 = addDays(today, 30);
+                return {
+                    startDate: formatDateInput(today),
+                    nextDate: formatDateInput(plus30),
+                    alreadyInjectedToday: false,
+                    includeAppointmentDay: false,
+                    frequency: 'daily', // 'daily' | '6days' | '5days' | 'weekly'
+                    restDays6: [0],     // Default Sunday rest
+                    restDays5: [0, 6],  // Default Sun & Sat rest
+                    weeklyDay: today.getDay(),
+                    dosePerInjection: 3.0, // Default 3.0 IU
+                    remainderMode: 'combine', // 'combine' | 'discard'
+                    ownedPens: 0,
+                    currentPenRemaining: 0,
+                    bufferDoses: 0,
+                    stockExpanded: true
+                };
+            }
+
+            let state = getDefaultState();
+            let lastResult = null;
+
+            // =================================================================
+            // 2. DOM References
+            // =================================================================
+            const el = {
+                startDate: document.getElementById('startDate'),
+                nextDate: document.getElementById('nextDate'),
+                alreadyInjectedToday: document.getElementById('alreadyInjectedToday'),
+                includeAppointmentDay: document.getElementById('includeAppointmentDay'),
+                badgeDDayInline: document.getElementById('badgeDDayInline'),
+                weekdaySelectorContainer: document.getElementById('weekdaySelectorContainer'),
+                weekdaySelectorLabel: document.getElementById('weekdaySelectorLabel'),
+                weekdaySelectorHint: document.getElementById('weekdaySelectorHint'),
+                weekdayButtons: document.getElementById('weekdayButtons'),
+                dosePerInjection: document.getElementById('dosePerInjection'),
+                btnDoseMinus: document.getElementById('btnDoseMinus'),
+                btnDosePlus: document.getElementById('btnDosePlus'),
+                dosePerCartridgeBadge: document.getElementById('dosePerCartridgeBadge'),
+                ownedPens: document.getElementById('ownedPens'),
+                currentPenRemaining: document.getElementById('currentPenRemaining'),
+                bufferDoses: document.getElementById('bufferDoses'),
+                toggleStockSection: document.getElementById('toggleStockSection'),
+                stockSectionBody: document.getElementById('stockSectionBody'),
+                stockChevron: document.getElementById('stockChevron'),
+                stockCollapsedSummary: document.getElementById('stockCollapsedSummary'),
+                errorBanner: document.getElementById('errorBanner'),
+                errorMessage: document.getElementById('errorMessage'),
+                // Dashboard outputs
+                resModeBadge: document.getElementById('resModeBadge'),
+                resSubStatus: document.getElementById('resSubStatus'),
+                resAdditionalPens: document.getElementById('resAdditionalPens'),
+                resTotalPens: document.getElementById('resTotalPens'),
+                resDDay: document.getElementById('resDDay'),
+                resTotalDoses: document.getElementById('resTotalDoses'),
+                resDosesBreakdown: document.getElementById('resDosesBreakdown'),
+                resTotalVolume: document.getElementById('resTotalVolume'),
+                resDosePerPenInfo: document.getElementById('resDosePerPenInfo'),
+                resOwnedVolume: document.getElementById('resOwnedVolume'),
+                resOwnedDoses: document.getElementById('resOwnedDoses'),
+                resRemainingVolume: document.getElementById('resRemainingVolume'),
+                resExtraDoses: document.getElementById('resExtraDoses'),
+                resCoveragePercent: document.getElementById('resCoveragePercent'),
+                barOwned: document.getElementById('barOwned'),
+                barNeeded: document.getElementById('barNeeded'),
+                legendOwned: document.getElementById('legendOwned'),
+                legendNeeded: document.getElementById('legendNeeded'),
+                tlStartDate: document.getElementById('tlStartDate'),
+                tlDepletionDate: document.getElementById('tlDepletionDate'),
+                tlNextDate: document.getElementById('tlNextDate'),
+                resDepletionTitle: document.getElementById('resDepletionTitle'),
+                resDepletionDesc: document.getElementById('resDepletionDesc'),
+                // Modals & Controls
+                btnResetTrigger: document.getElementById('btnResetTrigger'),
+                resetModal: document.getElementById('resetModal'),
+                btnResetCancel: document.getElementById('btnResetCancel'),
+                btnResetConfirm: document.getElementById('btnResetConfirm'),
+                btnCopyTop: document.getElementById('btnCopyTop'),
+                btnCopyBottom: document.getElementById('btnCopyBottom'),
+                toast: document.getElementById('toast'),
+                toastMessage: document.getElementById('toastMessage')
+            };
+
+            // =================================================================
+            // 3. Persistence (localStorage: gh_calc_36iu_v1)
+            // =================================================================
+            function loadState() {
+                try {
+                    const saved = localStorage.getItem(STORAGE_KEY);
+                    if (saved) {
+                        const parsed = JSON.parse(saved);
+                        state = { ...getDefaultState(), ...parsed };
+                        if (!parseLocalDate(state.startDate)) {
+                            state.startDate = formatDateInput(new Date());
+                        }
+                        if (!parseLocalDate(state.nextDate)) {
+                            state.nextDate = formatDateInput(addDays(new Date(), 30));
+                        }
+                    }
+                } catch (err) {
+                    console.warn('저장된 설정을 불러오는 중 오류가 발생했습니다:', err);
+                    state = getDefaultState();
+                }
+            }
+
+            function saveState() {
+                try {
+                    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+                } catch (err) {
+                    console.warn('설정을 저장할 수 없습니다:', err);
+                }
+            }
+
+            // =================================================================
+            // 4. UI Rendering Helpers
+            // =================================================================
+            let toastTimer = null;
+            function showToast(msg) {
+                el.toastMessage.textContent = msg;
+                el.toast.classList.remove('opacity-0', 'translate-y-3');
+                el.toast.classList.add('opacity-100', 'translate-y-0');
+                if (toastTimer) clearTimeout(toastTimer);
+                toastTimer = setTimeout(() => {
+                    el.toast.classList.remove('opacity-100', 'translate-y-0');
+                    el.toast.classList.add('opacity-0', 'translate-y-3');
+                }, 2400);
+            }
+
+            function syncInputsFromState() {
+                el.startDate.value = state.startDate;
+                el.nextDate.value = state.nextDate;
+                el.alreadyInjectedToday.checked = state.alreadyInjectedToday;
+                el.includeAppointmentDay.checked = state.includeAppointmentDay;
+                el.dosePerInjection.value = state.dosePerInjection;
+                el.ownedPens.value = state.ownedPens;
+                el.currentPenRemaining.value = state.currentPenRemaining;
+                el.bufferDoses.value = state.bufferDoses;
+
+                renderFrequencyButtons();
+                renderWeekdaySelector();
+                renderModeButtons();
+                renderStockAccordion();
+            }
+
+            function renderFrequencyButtons() {
+                document.querySelectorAll('.freq-btn').forEach(btn => {
+                    const active = btn.dataset.freq === state.frequency;
+                    btn.className = active
+                        ? 'freq-btn py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold border border-teal-500 bg-teal-50 text-teal-800 shadow-xs transition-all text-center'
+                        : 'freq-btn py-2.5 px-3 rounded-xl text-xs sm:text-sm font-medium border border-slate-200 bg-white text-slate-600 hover:border-slate-300 hover:bg-slate-50 transition-all text-center';
+                });
+            }
+
+            function renderWeekdaySelector() {
+                if (state.frequency === 'daily') {
+                    el.weekdaySelectorContainer.classList.add('hidden');
+                    return;
+                }
+                el.weekdaySelectorContainer.classList.remove('hidden');
+
+                let selectedDays = [];
+                if (state.frequency === '6days') {
+                    el.weekdaySelectorLabel.textContent = '휴약 요일 선택 (1개)';
+                    el.weekdaySelectorHint.textContent = '선택한 요일은 주사를 쉽니다';
+                    selectedDays = state.restDays6;
+                } else if (state.frequency === '5days') {
+                    el.weekdaySelectorLabel.textContent = '휴약 요일 선택 (2개)';
+                    el.weekdaySelectorHint.textContent = '선택한 2개 요일은 주사를 쉽니다';
+                    selectedDays = state.restDays5;
+                } else if (state.frequency === 'weekly') {
+                    el.weekdaySelectorLabel.textContent = '투여 요일 선택 (1개)';
+                    el.weekdaySelectorHint.textContent = '매주 선택한 요일에만 투여합니다';
+                    selectedDays = [state.weeklyDay];
+                }
+
+                el.weekdayButtons.innerHTML = '';
+                WEEKDAYS_KO.forEach((dayName, idx) => {
+                    const isSelected = selectedDays.includes(idx);
+                    const btn = document.createElement('button');
+                    btn.type = 'button';
+                    btn.textContent = dayName;
+
+                    if (isSelected) {
+                        btn.className = state.frequency === 'weekly'
+                            ? 'py-2 rounded-lg text-xs font-bold bg-teal-600 text-white shadow-xs transition-all'
+                            : 'py-2 rounded-lg text-xs font-bold bg-sky-600 text-white shadow-xs transition-all';
+                    } else {
+                        btn.className = 'py-2 rounded-lg text-xs font-medium bg-white text-slate-600 border border-sky-200/80 hover:bg-sky-50 transition-all';
+                    }
+
+                    btn.addEventListener('click', () => handleWeekdayClick(idx));
+                    el.weekdayButtons.appendChild(btn);
+                });
+            }
+
+            function handleWeekdayClick(dayIdx) {
+                if (state.frequency === '6days') {
+                    state.restDays6 = [dayIdx];
+                } else if (state.frequency === '5days') {
+                    if (state.restDays5.includes(dayIdx)) {
+                        showToast('주 5회 모드는 휴약 요일 2개가 필요합니다. 다른 요일을 눌러 변경하세요.');
+                        return;
+                    }
+                    state.restDays5 = [state.restDays5[1] ?? state.restDays5[0], dayIdx];
+                } else if (state.frequency === 'weekly') {
+                    state.weeklyDay = dayIdx;
+                }
+                renderWeekdaySelector();
+                updateAll();
+            }
+
+            function renderModeButtons() {
+                document.querySelectorAll('.mode-btn').forEach(btn => {
+                    const active = btn.dataset.mode === state.remainderMode;
+                    const check = btn.querySelector('.mode-check');
+                    if (active) {
+                        btn.className = 'mode-btn text-left p-3.5 rounded-xl border-2 border-teal-500 bg-teal-50/60 text-teal-950 transition-all';
+                        check.className = 'mode-check w-4 h-4 rounded-full border-2 border-teal-600 bg-teal-600 flex items-center justify-center';
+                        check.innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-white"></span>';
+                    } else {
+                        btn.className = 'mode-btn text-left p-3.5 rounded-xl border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 transition-all';
+                        check.className = 'mode-check w-4 h-4 rounded-full border-2 border-slate-300 flex items-center justify-center';
+                        check.innerHTML = '';
+                    }
+                });
+            }
+
+            function renderStockAccordion() {
+                if (state.stockExpanded) {
+                    el.stockSectionBody.classList.remove('hidden');
+                    el.stockChevron.classList.add('rotate-180');
+                } else {
+                    el.stockSectionBody.classList.add('hidden');
+                    el.stockChevron.classList.remove('rotate-180');
+                }
+
+                const parts = [];
+                if (state.ownedPens > 0) parts.push(`미개봉 ${state.ownedPens}개`);
+                if (state.currentPenRemaining > 0) parts.push(`사용중 ${fmtNum(state.currentPenRemaining)} IU`);
+                if (state.bufferDoses > 0) parts.push(`예비 +${state.bufferDoses}회`);
+                el.stockCollapsedSummary.textContent = parts.length > 0
+                    ? `반영됨: ${parts.join(' · ')}`
+                    : '집에 남아있는 카트리지와 예비 투여 횟수를 반영합니다';
+            }
+
+            // =================================================================
+            // 5. Core Calendar & 36 IU Dosage Calculation Engine
+            // =================================================================
+            function isInjectionDay(date) {
+                const dow = date.getDay();
+                if (state.frequency === 'daily') return true;
+                if (state.frequency === '6days') return !state.restDays6.includes(dow);
+                if (state.frequency === '5days') return !state.restDays5.includes(dow);
+                if (state.frequency === 'weekly') return state.weeklyDay === dow;
+                return true;
+            }
+
+            function getNthInjectionDate(effectiveStartDate, n) {
+                if (n <= 0) return null;
+                let count = 0;
+                let cursor = new Date(effectiveStartDate.getTime());
+                for (let i = 0; i < 5000; i++) {
+                    if (isInjectionDay(cursor)) {
+                        count++;
+                        if (count === n) return cursor;
+                    }
+                    cursor = addDays(cursor, 1);
+                }
+                return cursor;
+            }
+
+            function calculate() {
+                const startD = parseLocalDate(state.startDate);
+                const nextD = parseLocalDate(state.nextDate);
+                const dose = parseFloat(state.dosePerInjection);
+                const penCap = FIXED_CARTRIDGE_IU; // Always 36 IU
+                const ownedPens = Math.max(0, parseInt(state.ownedPens, 10) || 0);
+                const currentRem = parseFloat(state.currentPenRemaining) || 0;
+                const bufferDoses = Math.max(0, parseInt(state.bufferDoses, 10) || 0);
+
+                // Validation
+                if (!startD || !nextD) {
+                    return { error: '시작 기준일과 다음 진료일을 올바르게 선택해 주세요.' };
+                }
+                const diffMs = nextD.getTime() - startD.getTime();
+                const dDay = Math.round(diffMs / (1000 * 60 * 60 * 24));
+                if (dDay < 0) {
+                    return { error: '다음 진료일이 시작 기준일보다 이전입니다. 날짜를 다시 확인해 주세요.' };
+                }
+                if (isNaN(dose) || dose <= 0) {
+                    return { error: '1회 투여 용량은 0보다 큰 숫자(IU)로 입력해 주세요.' };
+                }
+                if (currentRem < 0 || currentRem > penCap + EPS) {
+                    return { error: `사용 중인 카트리지 잔량은 0 ~ ${penCap} IU 범위로 입력해 주세요.` };
+                }
+                if (state.remainderMode === 'discard' && dose > penCap + EPS) {
+                    return { error: `단독 사용 모드에서는 1회 투여 용량이 카트리지 용량(${penCap} IU) 이하이어야 합니다.` };
+                }
+
+                // 1) Exact calendar traversal for injection dates
+                const effectiveStart = state.alreadyInjectedToday ? addDays(startD, 1) : new Date(startD.getTime());
+                const effectiveEnd = state.includeAppointmentDay ? new Date(nextD.getTime()) : addDays(nextD, -1);
+
+                const scheduledDates = [];
+                if (effectiveStart <= effectiveEnd) {
+                    let cursor = new Date(effectiveStart.getTime());
+                    while (cursor <= effectiveEnd) {
+                        if (isInjectionDay(cursor)) {
+                            scheduledDates.push(new Date(cursor.getTime()));
+                        }
+                        cursor = addDays(cursor, 1);
+                    }
+                }
+
+                const baseDoses = scheduledDates.length;
+                const totalDoses = baseDoses + bufferDoses;
+                const totalRequiredVolume = totalDoses * dose;
+                const ownedVolume = ownedPens * penCap + currentRem;
+
+                // 2) Mode-specific cartridge & remainder calculation
+                let totalPensNeeded = 0;
+                let additionalPens = 0;
+                let ownedDosesPossible = 0;
+                let remainingVolume = 0;
+                let extraDosesPossible = 0;
+                let dosesPerPenInfo = '';
+                let shortBadgeInfo = '';
+
+                if (state.remainderMode === 'combine') {
+                    const approxDoses = penCap / dose;
+                    dosesPerPenInfo = `1개(36 IU)당 약 ${fmtNum(approxDoses)}회 투여`;
+                    shortBadgeInfo = `1카트리지(36 IU)당 약 ${fmtNum(approxDoses)}회`;
+
+                    totalPensNeeded = totalRequiredVolume <= EPS ? 0 : Math.ceil((totalRequiredVolume - EPS) / penCap);
+                    const netVolumeNeeded = Math.max(0, totalRequiredVolume - ownedVolume);
+                    additionalPens = netVolumeNeeded <= EPS ? 0 : Math.ceil((netVolumeNeeded - EPS) / penCap);
+                    ownedDosesPossible = Math.floor((ownedVolume + EPS) / dose);
+
+                    const totalAvailableVolume = ownedVolume + additionalPens * penCap;
+                    remainingVolume = Math.max(0, totalAvailableVolume - totalRequiredVolume);
+                    extraDosesPossible = Math.floor((remainingVolume + EPS) / dose);
+                } else {
+                    const dosesPerPen = Math.floor((penCap + EPS) / dose);
+                    const discardedPerPen = Math.max(0, penCap - dosesPerPen * dose);
+                    dosesPerPenInfo = `1개당 ${dosesPerPen}회 투여 (잔량 ${fmtNum(discardedPerPen)} IU 폐기)`;
+                    shortBadgeInfo = `1카트리지당 ${dosesPerPen}회 (잔량 ${fmtNum(discardedPerPen)} IU 폐기)`;
+
+                    const dosesFromCurrent = Math.floor((currentRem + EPS) / dose);
+                    const dosesFromOwnedPens = ownedPens * dosesPerPen;
+                    ownedDosesPossible = dosesFromCurrent + dosesFromOwnedPens;
+
+                    totalPensNeeded = totalDoses === 0 ? 0 : Math.ceil(totalDoses / dosesPerPen);
+                    const remainingDosesNeeded = Math.max(0, totalDoses - ownedDosesPossible);
+                    additionalPens = remainingDosesNeeded === 0 ? 0 : Math.ceil(remainingDosesNeeded / dosesPerPen);
+
+                    const totalAvailableDoses = ownedDosesPossible + additionalPens * dosesPerPen;
+                    extraDosesPossible = Math.max(0, totalAvailableDoses - totalDoses);
+
+                    if (additionalPens > 0) {
+                        const usedFromLastPen = remainingDosesNeeded % dosesPerPen === 0
+                            ? dosesPerPen
+                            : remainingDosesNeeded % dosesPerPen;
+                        remainingVolume = Math.max(0, penCap - usedFromLastPen * dose);
+                    } else {
+                        if (totalDoses <= dosesFromCurrent) {
+                            remainingVolume = Math.max(0, currentRem - totalDoses * dose) + ownedPens * penCap;
+                        } else {
+                            const usedFromOwned = totalDoses - dosesFromCurrent;
+                            const fullPensConsumed = Math.floor(usedFromOwned / dosesPerPen);
+                            const dosesInPartialPen = usedFromOwned % dosesPerPen;
+                            const untouchedPens = Math.max(0, ownedPens - fullPensConsumed - (dosesInPartialPen > 0 ? 1 : 0));
+                            const partialPenRem = dosesInPartialPen > 0 ? Math.max(0, penCap - dosesInPartialPen * dose) : 0;
+                            remainingVolume = untouchedPens * penCap + partialPenRem;
+                        }
+                    }
+                }
+
+                // 3) Depletion Date Estimation
+                let depletionLastDate = null;
+                let nextNewPenDate = null;
+                if (ownedDosesPossible > 0) {
+                    depletionLastDate = getNthInjectionDate(effectiveStart, ownedDosesPossible);
+                    nextNewPenDate = getNthInjectionDate(effectiveStart, ownedDosesPossible + 1);
+                }
+
+                return {
+                    error: null,
+                    startD,
+                    nextD,
+                    dDay,
+                    baseDoses,
+                    bufferDoses,
+                    totalDoses,
+                    dose,
+                    penCap,
+                    totalRequiredVolume,
+                    ownedPens,
+                    currentRem,
+                    ownedVolume,
+                    ownedDosesPossible,
+                    totalPensNeeded,
+                    additionalPens,
+                    remainingVolume,
+                    extraDosesPossible,
+                    dosesPerPenInfo,
+                    shortBadgeInfo,
+                    depletionLastDate,
+                    nextNewPenDate
+                };
+            }
+
+            // =================================================================
+            // 6. Render Results to Dashboard
+            // =================================================================
+            function updateAll() {
+                saveState();
+                renderStockAccordion();
+
+                const res = calculate();
+                lastResult = res;
+
+                if (res.error) {
+                    el.errorBanner.classList.remove('hidden');
+                    el.errorMessage.textContent = res.error;
+                    el.badgeDDayInline.textContent = '확인 필요';
+                    el.resAdditionalPens.textContent = '-';
+                    el.resTotalPens.textContent = '-';
+                    return;
+                }
+
+                el.errorBanner.classList.add('hidden');
+
+                const dDayText = res.dDay === 0 ? 'D-Day' : `D-${res.dDay}`;
+                el.badgeDDayInline.textContent = dDayText;
+                el.dosePerCartridgeBadge.textContent = res.shortBadgeInfo;
+
+                // Highlight Card
+                el.resModeBadge.textContent = state.remainderMode === 'combine' ? '합산 사용 기준' : '단독 사용 (잔량 폐기)';
+                el.resAdditionalPens.textContent = res.additionalPens.toLocaleString('ko-KR');
+                el.resTotalPens.textContent = res.totalPensNeeded.toLocaleString('ko-KR');
+
+                if (res.ownedVolume <= EPS) {
+                    el.resSubStatus.textContent = '보유량 없음 (총 필요 개수와 동일)';
+                } else if (res.additionalPens === 0) {
+                    el.resSubStatus.textContent = '현재 보유량으로 다음 진료일까지 충분합니다!';
+                } else {
+                    el.resSubStatus.textContent = `보유분(${res.ownedDosesPossible}회분) 차감 후 필요 개수`;
+                }
+
+                // Detailed Metrics
+                el.resDDay.textContent = dDayText;
+                el.resTotalDoses.textContent = `${res.totalDoses}회`;
+                el.resDosesBreakdown.textContent = res.bufferDoses > 0
+                    ? `일정 ${res.baseDoses}회 + 예비 ${res.bufferDoses}회`
+                    : `예정된 실제 투여 ${res.baseDoses}회`;
+
+                el.resTotalVolume.textContent = fmtNum(res.totalRequiredVolume);
+                el.resDosePerPenInfo.textContent = res.dosesPerPenInfo;
+
+                el.resOwnedVolume.textContent = fmtNum(res.ownedVolume);
+                el.resOwnedDoses.textContent = `보유분으로 ${res.ownedDosesPossible}회 투여 가능`;
+
+                el.resRemainingVolume.textContent = fmtNum(res.remainingVolume);
+                el.resExtraDoses.textContent = res.extraDosesPossible > 0
+                    ? `진료일 기준 · 추가 ${res.extraDosesPossible}회 가능`
+                    : (res.remainingVolume > EPS ? '진료일 기준 · 1회 미만 잔여' : '진료일 기준 · 잔량 없음');
+
+                // Progress Bar & Timeline
+                const coveredDoses = Math.min(res.totalDoses, res.ownedDosesPossible);
+                const neededDoses = Math.max(0, res.totalDoses - res.ownedDosesPossible);
+                const pct = res.totalDoses === 0 ? 100 : Math.min(100, Math.round((coveredDoses / res.totalDoses) * 100));
+
+                el.resCoveragePercent.textContent = `${pct}% 보유 중`;
+                el.barOwned.style.width = `${pct}%`;
+                el.barNeeded.style.width = `${100 - pct}%`;
+                el.legendOwned.textContent = `${coveredDoses}회`;
+                el.legendNeeded.textContent = `${neededDoses}회`;
+
+                // Timeline 3-column milestones
+                el.tlStartDate.textContent = formatShortDate(res.startD);
+                el.tlNextDate.textContent = formatShortDate(res.nextD);
+                el.tlDepletionDate.textContent = res.depletionLastDate ? formatShortDate(res.depletionLastDate) : '보유분 없음';
+
+                // Depletion Detail Box
+                if (res.totalDoses === 0) {
+                    el.resDepletionTitle.textContent = '투여 예정 일정 없음';
+                    el.resDepletionDesc.textContent = '선택하신 기간 내에 예정된 주사 투여일이 없습니다.';
+                } else if (res.ownedDosesPossible === 0) {
+                    el.resDepletionTitle.textContent = '보유분 없음';
+                    el.resDepletionDesc.textContent = '첫 투여일부터 새로 처방받은 카트리지(36 IU)가 필요합니다.';
+                } else if (res.ownedDosesPossible >= res.totalDoses) {
+                    el.resDepletionTitle.textContent = `보유분 충분 · 소진 예상일 ${formatKoreanDate(res.depletionLastDate)}`;
+                    el.resDepletionDesc.textContent = `현재 보유분으로 다음 진료일(${formatKoreanDate(res.nextD)})까지 모두 투여 가능하며, ${formatKoreanDate(res.depletionLastDate)}까지 사용할 수 있습니다.`;
+                } else {
+                    el.resDepletionTitle.textContent = `보유분 소진 예상일: ${formatKoreanDate(res.depletionLastDate)}`;
+                    el.resDepletionDesc.textContent = `${formatKoreanDate(res.depletionLastDate)}까지 보유분으로 투여 후, ${formatKoreanDate(res.nextNewPenDate)}부터 새 카트리지가 필요합니다.`;
+                }
+            }
+
+            // =================================================================
+            // 7. Copy Summary to Clipboard (document.execCommand fallback)
+            // =================================================================
+            function copySummaryText() {
+                if (!lastResult || lastResult.error) {
+                    showToast('올바른 값을 먼저 입력해 주세요.');
+                    return;
+                }
+                const r = lastResult;
+                const freqLabelMap = {
+                    daily: '매일 (주 7회)',
+                    '6days': `주 6회 (${WEEKDAYS_KO[state.restDays6[0]]} 휴약)`,
+                    '5days': `주 5회 (${state.restDays5.map(d => WEEKDAYS_KO[d]).join(', ')} 휴약)`,
+                    weekly: `주 1회 (매주 ${WEEKDAYS_KO[state.weeklyDay]})`
+                };
+                const modeLabel = state.remainderMode === 'combine' ? '합산 사용(이어쓰기)' : '단독 사용(잔량 폐기)';
+                const dDayStr = r.dDay === 0 ? 'D-Day' : `D-${r.dDay}`;
+
+                const lines = [
+                    `[성장주사 필요 개수 계산 요약 (36 IU)]`,
+                    `• 기간: ${state.startDate} ~ ${state.nextDate} (${dDayStr})`,
+                    `• 투여 일정: ${freqLabelMap[state.frequency]} / 총 ${r.totalDoses}회` + (r.bufferDoses > 0 ? ` (일정 ${r.baseDoses}회 + 예비 ${r.bufferDoses}회)` : ''),
+                    `• 투여 용량: 1회 ${fmtNum(r.dose)} IU / 카트리지 36 IU 고정 (${modeLabel})`,
+                    `• 총 필요 용량: ${fmtNum(r.totalRequiredVolume)} IU`,
+                    `• 현재 보유량: 미개봉 ${r.ownedPens}개 + 잔량 ${fmtNum(r.currentRem)} IU (총 ${fmtNum(r.ownedVolume)} IU, ${r.ownedDosesPossible}회분)`,
+                    `--------------------------------`,
+                    `▶ 추가 처방 필요: ${r.additionalPens}개 (보유 포함 총 ${r.totalPensNeeded}개)`,
+                    `▶ 처방 후 예상 잔량: ${fmtNum(r.remainingVolume)} IU (추가 ${r.extraDosesPossible}회 가능)`
+                ];
+
+                if (r.ownedDosesPossible > 0 && r.depletionLastDate) {
+                    lines.push(`▶ 보유분 소진 예상일: ${formatKoreanDate(r.depletionLastDate)}`);
+                } else {
+                    lines.push(`▶ 보유분 소진 예상일: 보유분 없음`);
+                }
+
+                const textToCopy = lines.join('\n');
+
+                const textarea = document.createElement('textarea');
+                textarea.value = textToCopy;
+                textarea.style.position = 'fixed';
+                textarea.style.left = '-9999px';
+                textarea.style.top = '0';
+                document.body.appendChild(textarea);
+                textarea.focus();
+                textarea.select();
+
+                try {
+                    const ok = document.execCommand('copy');
+                    if (ok) {
+                        showToast('진료용 요약이 클립보드에 복사되었습니다!');
+                    } else {
+                        showToast('복사에 실패했습니다. 다시 시도해 주세요.');
+                    }
+                } catch (err) {
+                    console.error('Copy failed:', err);
+                    showToast('복사 기능을 사용할 수 없습니다.');
+                } finally {
+                    document.body.removeChild(textarea);
+                }
+            }
+
+            // =================================================================
+            // 8. Event Listeners Binding
+            // =================================================================
+            function adjustDose(delta) {
+                const current = parseFloat(state.dosePerInjection) || 0;
+                const next = Math.max(0.1, Math.round((current + delta) * 10) / 10);
+                state.dosePerInjection = next;
+                el.dosePerInjection.value = next.toFixed(1);
+                updateAll();
+            }
+
+            function bindEvents() {
+                el.startDate.addEventListener('change', (e) => {
+                    state.startDate = e.target.value;
+                    updateAll();
+                });
+                el.nextDate.addEventListener('change', (e) => {
+                    state.nextDate = e.target.value;
+                    updateAll();
+                });
+                el.alreadyInjectedToday.addEventListener('change', (e) => {
+                    state.alreadyInjectedToday = e.target.checked;
+                    updateAll();
+                });
+                el.includeAppointmentDay.addEventListener('change', (e) => {
+                    state.includeAppointmentDay = e.target.checked;
+                    updateAll();
+                });
+
+                // Quick Period Buttons (+1, +2, +3, +4, +6 months)
+                document.querySelectorAll('.quick-period-btn').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        const months = parseInt(btn.dataset.months, 10);
+                        const base = parseLocalDate(state.startDate) || new Date();
+                        const target = addMonths(base, months);
+                        state.nextDate = formatDateInput(target);
+                        el.nextDate.value = state.nextDate;
+                        updateAll();
+                        showToast(`다음 진료일이 +${months}개월(${state.nextDate})로 설정되었습니다.`);
+                    });
+                });
+
+                // Frequency Buttons
+                document.querySelectorAll('.freq-btn').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        state.frequency = btn.dataset.freq;
+                        renderFrequencyButtons();
+                        renderWeekdaySelector();
+                        updateAll();
+                    });
+                });
+
+                // Dose Input & -0.1 / +0.1 Steppers
+                el.dosePerInjection.addEventListener('input', (e) => {
+                    state.dosePerInjection = e.target.value;
+                    updateAll();
+                });
+                el.btnDoseMinus.addEventListener('click', () => adjustDose(-0.1));
+                el.btnDosePlus.addEventListener('click', () => adjustDose(0.1));
+
+                // Stock & Buffer Inputs
+                el.ownedPens.addEventListener('input', (e) => {
+                    state.ownedPens = Math.max(0, parseInt(e.target.value, 10) || 0);
+                    updateAll();
+                });
+                el.currentPenRemaining.addEventListener('input', (e) => {
+                    state.currentPenRemaining = e.target.value === '' ? 0 : parseFloat(e.target.value);
+                    updateAll();
+                });
+                el.bufferDoses.addEventListener('input', (e) => {
+                    state.bufferDoses = Math.max(0, parseInt(e.target.value, 10) || 0);
+                    updateAll();
+                });
+
+                // Integer Stepper Buttons (- / +)
+                document.querySelectorAll('.stepper-btn').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        const targetId = btn.dataset.stepTarget;
+                        const delta = parseInt(btn.dataset.step, 10);
+                        const currentVal = parseInt(state[targetId], 10) || 0;
+                        const nextVal = Math.max(0, currentVal + delta);
+                        state[targetId] = nextVal;
+                        el[targetId].value = nextVal;
+                        updateAll();
+                    });
+                });
+
+                // Remainder Mode Buttons
+                document.querySelectorAll('.mode-btn').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        state.remainderMode = btn.dataset.mode;
+                        renderModeButtons();
+                        updateAll();
+                    });
+                });
+
+                // Stock Accordion Toggle
+                el.toggleStockSection.addEventListener('click', () => {
+                    state.stockExpanded = !state.stockExpanded;
+                    renderStockAccordion();
+                    saveState();
+                });
+
+                // Copy Buttons
+                el.btnCopyTop.addEventListener('click', copySummaryText);
+                el.btnCopyBottom.addEventListener('click', copySummaryText);
+
+                // Custom Reset Modal
+                el.btnResetTrigger.addEventListener('click', () => {
+                    el.resetModal.classList.remove('hidden');
+                    el.resetModal.classList.add('flex');
+                });
+                const closeResetModal = () => {
+                    el.resetModal.classList.add('hidden');
+                    el.resetModal.classList.remove('flex');
+                };
+                el.btnResetCancel.addEventListener('click', closeResetModal);
+                el.resetModal.addEventListener('click', (e) => {
+                    if (e.target === el.resetModal) closeResetModal();
+                });
+                el.btnResetConfirm.addEventListener('click', () => {
+                    try {
+                        localStorage.removeItem(STORAGE_KEY);
+                    } catch (err) {
+                        // Ignore storage error
+                    }
+                    state = getDefaultState();
+                    syncInputsFromState();
+                    updateAll();
+                    closeResetModal();
+                    showToast('모든 입력값이 초기화되었습니다.');
+                });
+            }
+
+            // =================================================================
+            // 9. Initialize App
+            // =================================================================
+            loadState();
+            syncInputsFromState();
+            bindEvents();
+            updateAll();
+        })();
+    </script>
+</body>
+</html>
